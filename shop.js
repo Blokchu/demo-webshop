@@ -11,8 +11,34 @@ function getBasket() {
 
 function addToBasket(product) {
   const basket = getBasket();
+  if (basket.length >= 5) {
+    showBasketLimitError();
+    return;
+  }
   basket.push(product);
   localStorage.setItem("basket", JSON.stringify(basket));
+// Toont een foutmelding als de basket vol is
+function showBasketLimitError() {
+  let errorDiv = document.getElementById("basket-limit-error");
+  if (!errorDiv) {
+    errorDiv = document.createElement("div");
+    errorDiv.id = "basket-limit-error";
+    errorDiv.style.background = "#ffe0e0";
+    errorDiv.style.color = "#b00020";
+    errorDiv.style.padding = "10px";
+    errorDiv.style.margin = "10px 0";
+    errorDiv.style.borderRadius = "5px";
+    errorDiv.style.textAlign = "center";
+    errorDiv.style.fontWeight = "bold";
+    errorDiv.textContent = "Your basket is full. You cannot add more than 5 items.";
+    document.body.prepend(errorDiv);
+  } else {
+    errorDiv.style.display = "block";
+  }
+  setTimeout(() => {
+    if (errorDiv) errorDiv.style.display = "none";
+  }, 3000);
+}
 }
 
 function clearBasket() {
